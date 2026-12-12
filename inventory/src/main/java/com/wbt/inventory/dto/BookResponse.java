@@ -1,5 +1,5 @@
 package com.wbt.inventory.dto;
 
-public class BookResponse {
+public record BookResponse(Long id, String title) {
 
 }
