@@ -37,20 +37,34 @@ public class BookController {
 
     // add endpoint to get a book by id 
     @GetMapping("/{id}")
-    public BookResponse getBookById(Long id) {
+    /**
+     * Get a book by its ID.
+     *
+     * @param id the ID of the book
+     * @return the book response
+     */
+    public BookResponse getBookById(final @PathVariable Long id) {
         return this.bookService.getBookById(id);
     }
 
-    // find book by author name as path varaible
     @GetMapping("/author/{authorName}")
+    /**
+     * Get books by author name.
+     *
+     * @param authorName the name of the author
+     * @return a list of book responses
+     */
     public List<BookResponse> getBooksByAuthor(@PathVariable String authorName) {
         // add logic to find books by author name
         throw new UnsupportedOperationException("Unimplemented method 'getBooksByAuthor'");
     }
 
-    // delete book by id
     @DeleteMapping("/{id}")
-    public void deleteBookById(Long id) {
+    /**
+     * Delete a book by its ID.
+     * @param id the ID of the book to delete
+     */
+    public void deleteBookById(final @PathVariable Long id) {
         this.bookService.deleteBookById(id);
     }
 }
